@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012112-4C68-FibonacciFactorPalindromicLimsupLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f=0100101001001\\cdots$ be the one-sided infinite Fibonacci word, the fixed point of the substitution $0\\mapsto 01$, $1\\mapsto 0$. For a finite word $v$, let $|v|_{\\mathrm{pal}}$ be the least number of nonempty palindromes whose concatenation is $v$. For each positive integer $n$, define\n$$\n\\mathrm{PL}_f(n)=\\max\\{|v|_{\\mathrm{pal}}:v\\text{ is a factor of length }n\\text{ in }f\\}.\n$$\nWith $\\tau=(1+\\sqrt{5})/2$ the golden ratio, establish Conjecture 5 of Ambrož and Pelantová:\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}\\geq \\frac{1}{3\\ln\\tau}.\n$$",
+          "title": "Ambrož–Pelantová Conjecture 5 on the logarithmic lower bound for Fibonacci factors",
+          "value": "The numerical lower bound quantifies logarithmic growth of the worst palindromic factorization cost in the Fibonacci word. It connects exact prefix witnesses to asymptotic factor complexity and fixes a specific constant."
+        },
+        "zh": {
+          "statement": "设 $f=0100101001001\\cdots$ 为单侧无限斐波那契词，即代换 $0\\mapsto 01$、$1\\mapsto 0$ 的不动点。对有限词 $v$，记 $|v|_{\\mathrm{pal}}$ 为拼接得到 $v$ 所需非空回文词的最少个数。对每个正整数 $n$，定义\n$$\n\\mathrm{PL}_f(n)=\\max\\{|v|_{\\mathrm{pal}}:v\\text{ 是 }f\\text{ 中长度恰为 }n\\text{ 的因子}\\}.\n$$\n设 $\\tau=(1+\\sqrt{5})/2$ 为黄金比例。证明 Ambrož 与 Pelantová 的猜想 5：\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}\\geq \\frac{1}{3\\ln\\tau}.\n$$",
+          "title": "Ambrož–Pelantová 猜想 5：斐波那契词因子回文长度的对数下界",
+          "value": "该数值下界量化了斐波那契词中最不利因子的回文分解代价的对数增长率，将精确前缀例证与因子回文长度的渐近行为联系起来，并确定一个具体的下界常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Edita Pelantová"
+        ],
+        "locator": "arXiv:1808.08879v1. Section 1, Conjecture 5, printed page 2. Definitions on printed pages 1–3. Remark 11 and equation (5) on printed pages 6–7.",
+        "path": "README.md",
+        "prior_credit": "Ambrož and Pelantová formulated this specific lower bound as Conjecture 5. They credit Anna E. Frid for the earlier conjecture on exact palindromic lengths of a special family of Fibonacci prefixes. Remark 11 and equation (5) establish the implication from Frid’s prefix conjecture to this factor bound. The fixed TrureTuring result proves the exact prefix lengths, so the argument in Remark 11 gives the stated lower bound mathematically. A Lean derivation of the all-factor limsup from that prefix declaration still requires verification. This is the original historical conjecture as a distinct proposition.",
+        "revision": "4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
+        "sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a"
+      },
+      "state": "preparing",
+      "target_digest": "8b0e8ae07644291dbaa1568b1d6594485bc65a96bf95b0cf591675a9320dd92d"
+    }
+  }
 }
