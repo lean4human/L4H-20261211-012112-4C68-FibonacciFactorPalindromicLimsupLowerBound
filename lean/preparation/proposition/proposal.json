@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f=0100101001001\\cdots$ be the one-sided infinite Fibonacci word, the fixed point of the substitution $0\\mapsto 01$, $1\\mapsto 0$.",
+      "id": "fibonacci-word",
+      "lean_fragment": "def FibonacciFactorPalindromicLength.subst : Bool → List Bool\n  | true => [true, false]\n  | false => [true]\n\ndef FibonacciFactorPalindromicLength.prefix : ℕ → List Bool\n  | 0 => [true]\n  | k + 1 => (FibonacciFactorPalindromicLength.prefix k).flatMap\n      FibonacciFactorPalindromicLength.subst",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factor is any contiguous block of exactly $n$ letters, beginning at an arbitrary nonnegative integer position.",
+      "id": "contiguous-factor",
+      "lean_fragment": "def FibonacciFactorPalindromicLength.isFactor (n : ℕ) (w : List Bool) : Prop :=\n  w.length = n ∧ ∃ k : ℕ, List.IsInfix w (FibonacciFactorPalindromicLength.prefix k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite word $v$, let $|v|_{\\mathrm{pal}}$ be the least number of nonempty palindromes whose concatenation is $v$.",
+      "id": "minimum-palindromic-length",
+      "lean_fragment": "def FibonacciFactorPalindromicLength.hasDecomposition (w : List Bool) (k : ℕ) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ List.Palindrome p\n\nprivate theorem fibonacciFactor_singletons (w : List Bool) :\n    FibonacciFactorPalindromicLength.hasDecomposition w w.length := by\n  refine ⟨w.map (fun a => [a]), ?_, by simp, ?_⟩\n  · induction w with\n    | nil => rfl\n    | cons a w ih => simpa using congrArg (List.cons a) ih\n  · intro p hp\n    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n    exact ⟨by simp, List.Palindrome.singleton a⟩\n\nnoncomputable def FibonacciFactorPalindromicLength.pl (w : List Bool) : ℕ := by\n  classical\n  exact Nat.find ⟨w.length, fibonacciFactor_singletons w⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, define\n$$\n\\mathrm{PL}_f(n)=\\max\\{|v|_{\\mathrm{pal}}:v\\text{ is a factor of length }n\\text{ in }f\\}.\n$$",
+      "id": "maximum-at-each-length",
+      "lean_fragment": "noncomputable def FibonacciFactorPalindromicLength.maxPL (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ w : List Bool,\n    FibonacciFactorPalindromicLength.isFactor n w ∧\n      FibonacciFactorPalindromicLength.pl w = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural logarithm is denoted by $\\ln$, and the upper limit is taken as $n\\to\\infty$ through integers $n\\geq 2$.",
+      "id": "natural-logarithmic-limsup",
+      "lean_fragment": "    Filter.limsup\n      (fun n : ℕ =>\n        (((FibonacciFactorPalindromicLength.maxPL (n + 2) : ℝ) /\n          Real.log (n + 2 : ℝ)) : EReal))\n      Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\tau=(1+\\sqrt{5})/2$ the golden ratio, establish Conjecture 5 of Ambrož and Pelantová:\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}\\geq \\frac{1}{3\\ln\\tau}.\n$$",
+      "id": "specified-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ((1 / (3 * Real.log Real.goldenRatio) : ℝ) : EReal) ≤\n    Filter.limsup\n      (fun n : ℕ =>\n        (((FibonacciFactorPalindromicLength.maxPL (n + 2) : ℝ) /\n          Real.log (n + 2 : ℝ)) : EReal))\n      Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement constructs the Fibonacci word through its nested substitution prefixes, takes the minimum number of palindrome blocks for each factor, and maximizes the resulting cost at each length. It states the lower bound as the reciprocal of three times the natural logarithm of the golden ratio.",
+      "credit": "Petr Ambrož and Edita Pelantová stated the numerical bound as Conjecture 5. Anna E. Frid proposed the earlier conjecture about a specified family of prefixes and established its upper bound. Remark 11 explains the implication to the factor bound, and Trureturing established the exact lengths for that prefix family.",
+      "motivation": "The largest palindromic length among factors of a fixed length measures how expensive palindrome factorization can be within the Fibonacci word. Conjecture 5 gives a numerical lower bound on logarithmic growth along arbitrarily large lengths.",
+      "statement": "Let $f=0100101001001\\cdots$ be the one-sided infinite Fibonacci word, the fixed point of the substitution $0\\mapsto 01$, $1\\mapsto 0$. For a finite word $v$, let $|v|_{\\mathrm{pal}}$ be the least number of nonempty palindromes whose concatenation is $v$. For each positive integer $n$, define\n$$\n\\mathrm{PL}_f(n)=\\max\\{|v|_{\\mathrm{pal}}:v\\text{ is a factor of length }n\\text{ in }f\\}.\n$$\nWith $\\tau=(1+\\sqrt{5})/2$ the golden ratio, establish Conjecture 5 of Ambrož and Pelantová:\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}\\geq \\frac{1}{3\\ln\\tau}.\n$$",
+      "title": "Ambrož–Pelantová Conjecture 5 on the logarithmic lower bound for Fibonacci factors"
+    },
+    "zh": {
+      "contribution": "形式化陈述通过迭代代换构造斐波那契词的嵌套前缀，对每个因子取最少回文块数，再对每个长度的全部因子取最大值。所要求的上极限下界是黄金比例的自然对数乘以三之后的倒数。",
+      "credit": "Petr Ambrož 和 Edita Pelantová 将这一数值下界列为猜想 5。Anna E. Frid 更早提出指定前缀族的猜想并给出其上界。原论文的注 11 说明如何用该前缀猜想推出因子下界，Trureturing 证明了这个前缀族的精确回文长度。",
+      "motivation": "固定因子长度后，最大的回文长度衡量斐波那契词中最难分解的连续子词需要多少回文块。猜想 5 给出具体下界，断言归一化回文长度在任意大的长度上都能超过任何低于该下界的常数。",
+      "statement": "设 $f=0100101001001\\cdots$ 为单侧无限斐波那契词，即代换 $0\\mapsto 01$、$1\\mapsto 0$ 的不动点。对有限词 $v$，记 $|v|_{\\mathrm{pal}}$ 为拼接得到 $v$ 所需非空回文词的最少个数。对每个正整数 $n$，定义\n$$\n\\mathrm{PL}_f(n)=\\max\\{|v|_{\\mathrm{pal}}:v\\text{ 是 }f\\text{ 中长度恰为 }n\\text{ 的因子}\\}.\n$$\n设 $\\tau=(1+\\sqrt{5})/2$ 为黄金比例。证明 Ambrož 与 Pelantová 的猜想 5：\n$$\n\\limsup_{n\\to\\infty}\\frac{\\mathrm{PL}_f(n)}{\\ln n}\\geq \\frac{1}{3\\ln\\tau}.\n$$",
+      "title": "Ambrož–Pelantová 猜想 5：斐波那契词因子回文长度的对数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012112-4C68-FibonacciFactorPalindromicLimsupLowerBound",
+  "review_scope": {
+    "boundary_cases": "The empty word has cost zero by the empty decomposition. The maximization is defined for all natural lengths. Shifting by two gives positive logarithms and preserves the tail limit superior.",
+    "correspondence": {
+      "conclusion": "The limit superior is at least the reciprocal of three times the natural logarithm of the golden ratio. The Lean proposition puts this constant on the left of a non-strict less-than-or-equal relation.",
+      "correspondence": "True represents zero and false represents one. Infix membership in some iterate expresses language membership. The minimum and maximum definitions give the numerator and the index shift preserves the limit superior.",
+      "definitions": "The iterates of the Fibonacci substitution represent the infinite fixed point through nested unbounded prefixes. Contiguous factors, nonempty palindrome blocks, their minimum count, and the fixed-length maximum are represented explicitly.",
+      "hypotheses": "The word is the specified one-sided Fibonacci fixed point. The limiting sequence ranges over integer lengths from two onward, with positive natural logarithms.",
+      "reviewer": "site-review-4MQzWJ6OnB9LNMrZzcD5x5zKILLPdvfT7oXoeUyiv1Q",
+      "scope": "The proposition covers all contiguous factors of each length of the one fixed Fibonacci word. The earlier Frid question covers a specified prefix family, and Conjecture 6 quantifies over bounded-type Sturmian words.",
+      "source_statement": "Section 1, Conjecture 5 of arXiv version 1808.08879v1 gives a lower bound on the logarithmically normalized maximal palindromic length of Fibonacci factors."
+    },
+    "dependencies": "The target imports Mathlib for lists, natural-number minima and suprema, real logarithms and the golden ratio, and limits along the natural-number tail filter.",
+    "domains": "Words are finite lists over a two-letter alphabet, positions and lengths are natural numbers, ratios use real arithmetic, and the limit superior is taken in the extended reals.",
+    "nonvacuity": "Iterate lengths grow without bound, so a prefix of each length exists. Splitting any word into single letters gives a feasible partition. The costs lie between zero and the given length.",
+    "preparer": "site-publication-4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
+    "reviewer": "site-review-4MQzWJ6OnB9LNMrZzcD5x5zKILLPdvfT7oXoeUyiv1Q",
+    "source_sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a",
+    "target_digest": "8b0e8ae07644291dbaa1568b1d6594485bc65a96bf95b0cf591675a9320dd92d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Edita Pelantová"
+    ],
+    "locator": "arXiv:1808.08879v1. Section 1, Conjecture 5, printed page 2. Definitions on printed pages 1–3. Remark 11 and equation (5) on printed pages 6–7.",
+    "path": "README.md",
+    "prior_credit": "Ambrož and Pelantová formulated this specific lower bound as Conjecture 5. They credit Anna E. Frid for the earlier conjecture on exact palindromic lengths of a special family of Fibonacci prefixes. Remark 11 and equation (5) establish the implication from Frid’s prefix conjecture to this factor bound. The fixed TrureTuring result proves the exact prefix lengths, so the argument in Remark 11 gives the stated lower bound mathematically. A Lean derivation of the all-factor limsup from that prefix declaration still requires verification. This is the original historical conjecture as a distinct proposition.",
+    "revision": "4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
+    "sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a"
+  },
+  "source_digest": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a",
+  "sources": {
+    "README.md": {
+      "sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Substitution and factorization definitions follow the published Fibonacci\n-- factor limsup target and the TrureTuring palindrome factorization definition.\n-- The letter true represents 0 and false represents 1.\ndef FibonacciFactorPalindromicLength.subst : Bool → List Bool\n  | true => [true, false]\n  | false => [true]\n\ndef FibonacciFactorPalindromicLength.prefix : ℕ → List Bool\n  | 0 => [true]\n  | k + 1 => (FibonacciFactorPalindromicLength.prefix k).flatMap\n      FibonacciFactorPalindromicLength.subst\n\ndef FibonacciFactorPalindromicLength.isFactor (n : ℕ) (w : List Bool) : Prop :=\n  w.length = n ∧ ∃ k : ℕ, List.IsInfix w (FibonacciFactorPalindromicLength.prefix k)\n\ndef FibonacciFactorPalindromicLength.hasDecomposition (w : List Bool) (k : ℕ) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ List.Palindrome p\n\nprivate theorem fibonacciFactor_singletons (w : List Bool) :\n    FibonacciFactorPalindromicLength.hasDecomposition w w.length := by\n  refine ⟨w.map (fun a => [a]), ?_, by simp, ?_⟩\n  · induction w with\n    | nil => rfl\n    | cons a w ih => simpa using congrArg (List.cons a) ih\n  · intro p hp\n    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n    exact ⟨by simp, List.Palindrome.singleton a⟩\n\nnoncomputable def FibonacciFactorPalindromicLength.pl (w : List Bool) : ℕ := by\n  classical\n  exact Nat.find ⟨w.length, fibonacciFactor_singletons w⟩\n\nnoncomputable def FibonacciFactorPalindromicLength.maxPL (n : ℕ) : ℕ :=\n  sSup {k : ℕ | ∃ w : List Bool,\n    FibonacciFactorPalindromicLength.isFactor n w ∧\n      FibonacciFactorPalindromicLength.pl w = k}\n\n-- Shifting the index by two restricts the sequence to positive logarithms.\ndef wishpool_target_prop : Prop :=\n  ((1 / (3 * Real.log Real.goldenRatio) : ℝ) : EReal) ≤\n    Filter.limsup\n      (fun n : ℕ =>\n        (((FibonacciFactorPalindromicLength.maxPL (n + 2) : ℝ) /\n          Real.log (n + 2 : ℝ)) : EReal))\n      Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "8b0e8ae07644291dbaa1568b1d6594485bc65a96bf95b0cf591675a9320dd92d"
+  },
+  "target_id": "proposition"
+}

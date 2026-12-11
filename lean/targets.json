@@ -24,6 +24,30 @@
           "value": "该数值下界量化了斐波那契词中最不利因子的回文分解代价的对数增长率，将精确前缀例证与因子回文长度的渐近行为联系起来，并确定一个具体的下界常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has cost zero by the empty decomposition. The maximization is defined for all natural lengths. Shifting by two gives positive logarithms and preserves the tail limit superior.",
+        "correspondence": {
+          "conclusion": "The limit superior is at least the reciprocal of three times the natural logarithm of the golden ratio. The Lean proposition puts this constant on the left of a non-strict less-than-or-equal relation.",
+          "correspondence": "True represents zero and false represents one. Infix membership in some iterate expresses language membership. The minimum and maximum definitions give the numerator and the index shift preserves the limit superior.",
+          "definitions": "The iterates of the Fibonacci substitution represent the infinite fixed point through nested unbounded prefixes. Contiguous factors, nonempty palindrome blocks, their minimum count, and the fixed-length maximum are represented explicitly.",
+          "hypotheses": "The word is the specified one-sided Fibonacci fixed point. The limiting sequence ranges over integer lengths from two onward, with positive natural logarithms.",
+          "reviewer": "site-review-4MQzWJ6OnB9LNMrZzcD5x5zKILLPdvfT7oXoeUyiv1Q",
+          "scope": "The proposition covers all contiguous factors of each length of the one fixed Fibonacci word. The earlier Frid question covers a specified prefix family, and Conjecture 6 quantifies over bounded-type Sturmian words.",
+          "source_statement": "Section 1, Conjecture 5 of arXiv version 1808.08879v1 gives a lower bound on the logarithmically normalized maximal palindromic length of Fibonacci factors."
+        },
+        "dependencies": "The target imports Mathlib for lists, natural-number minima and suprema, real logarithms and the golden ratio, and limits along the natural-number tail filter.",
+        "domains": "Words are finite lists over a two-letter alphabet, positions and lengths are natural numbers, ratios use real arithmetic, and the limit superior is taken in the extended reals.",
+        "evidence": {
+          "audit_sha256": "1d55ebc852819d65f003ede75353f36d906137501b1911cf303b98716f531216",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3dffcea8edc115c08c2c4568b3609c5e8a2643b11bf9fe2a2effe409f684dc7b"
+        },
+        "nonvacuity": "Iterate lengths grow without bound, so a prefix of each length exists. Splitting any word into single letters gives a feasible partition. The costs lie between zero and the given length.",
+        "preparer": "site-publication-4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
+        "reviewer": "site-review-4MQzWJ6OnB9LNMrZzcD5x5zKILLPdvfT7oXoeUyiv1Q",
+        "source_sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a",
+        "target_digest": "8b0e8ae07644291dbaa1568b1d6594485bc65a96bf95b0cf591675a9320dd92d"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -35,7 +59,7 @@
         "revision": "4f4af6816f135d777c6434a0f59ce44ffb5b5f15",
         "sha256": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b0e8ae07644291dbaa1568b1d6594485bc65a96bf95b0cf591675a9320dd92d"
     }
   }

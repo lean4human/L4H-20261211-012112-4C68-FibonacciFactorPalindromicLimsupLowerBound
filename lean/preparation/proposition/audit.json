@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Level zero is a one-letter prefix. Two substitutions send each letter to at least two letters, giving unbounded growth from this level.",
+      "clause": "fibonacci-word",
+      "conclusion": "The nested iterates exhaust the fixed point, so finite contiguous blocks of those iterates give the language of the source word.",
+      "definitions": "True is zero and false is one, so the two images are precisely zero followed by one, and then zero, respectively.",
+      "dependencies": "List flatMap concatenates the substitution images in the order of the input letters, extending the two letter rules to a word morphism.",
+      "hypotheses": "Iteration begins with the one-letter word zero. Its image extends it, and applying a word morphism preserves prefix inclusion at every stage.",
+      "nonvacuity": "The seed is nonempty and the substitution has nonempty letter images, so the union of the nested prefixes is an infinite word.",
+      "quantifiers": "The source fixes one infinite word. The recursive implementation ranges over natural iteration levels to present its finite prefixes.",
+      "scope_and_credit": "The Fibonacci fixed point is exactly the word in Ambrož and Pelantová, Section 1, Conjecture 5. The illustrations use the same letter order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position zero is allowed. The empty word is a factor of length zero, and the limit uses lengths from two onward.",
+      "clause": "contiguous-factor",
+      "conclusion": "Each occurrence in an iterate occurs in the infinite word, and every contiguous finite factor occurs in an iterate.",
+      "definitions": "The length equality gives exactly the stipulated length, and List.IsInfix permits a finite prefix and suffix around the block.",
+      "dependencies": "The factor predicate uses list length and infix membership together with the finite iterates of the two-letter morphism.",
+      "hypotheses": "An occurrence is required inside one of the nested Fibonacci prefixes. Any occurrence of finite length in the infinite word fits in a sufficiently long prefix.",
+      "nonvacuity": "The unbounded lengths of the nested prefixes give at least one factor of every length, namely the prefix of that length.",
+      "quantifiers": "For any fixed natural length and word, factor membership permits every starting position through occurrence in some finite iterate.",
+      "scope_and_credit": "The contiguity convention follows Section 2 of Ambrož and Pelantová and is applied to the fixed point specified in Conjecture 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list of blocks gives cost zero for the empty word. A singleton word has a one-block palindrome decomposition.",
+      "clause": "minimum-palindromic-length",
+      "conclusion": "The chosen minimum is precisely the least number of palindrome blocks whose ordered concatenation gives the finite word.",
+      "definitions": "Flatten is ordered concatenation and the number of blocks is the length of the partition list. Nat.find selects the least feasible count.",
+      "dependencies": "The definition uses Mathlib list palindrome and Nat.find. The singleton construction supplies the existence witness for the minimum.",
+      "hypotheses": "Each block equals its reversal by the list palindrome predicate. Any empty block could be erased from a decomposition without changing its concatenation.",
+      "nonvacuity": "The singleton decomposition proves existence at the word length for every finite word and bounds the minimum by that length.",
+      "quantifiers": "For every finite word the minimum ranges over natural block counts. Every block of a candidate partition must be a nonempty palindrome.",
+      "scope_and_credit": "Section 1 defines palindromic length and credits Frid, Puzynina and Zamboni. The frozen definition preserves the minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the sole factor is empty. At positive lengths there is a nonempty set of attainable costs.",
+      "clause": "maximum-at-each-length",
+      "conclusion": "This gives the largest palindromic length among all same-length Fibonacci factors, including factors at positions other than zero.",
+      "definitions": "The set contains exactly the palindromic lengths of factors meeting the word-length predicate. Its natural-number supremum is its maximum.",
+      "dependencies": "The natural supremum is applied to costs supplied by the factor and minimum partition predicates of the frozen target.",
+      "hypotheses": "A factor exists at every length and its minimum cost is a natural number bounded above by that length.",
+      "nonvacuity": "A prefix yields an element and all attainable costs belong to the finite interval from zero through the fixed length.",
+      "quantifiers": "At each fixed natural length the supremum ranges over costs witnessed by any contiguous factor of that length.",
+      "scope_and_credit": "The factor maximum is the function defined on printed page 2 of Ambrož and Pelantová. Frid’s numbered conjecture uses a specified family of prefixes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one has zero logarithm, and length zero is outside the ordinary real logarithm domain. Both are excluded by the shift.",
+      "clause": "natural-logarithmic-limsup",
+      "conclusion": "The extended-real limit superior expresses exactly the quantity on the left of the bound in the paper.",
+      "definitions": "The ratio coerces the maximum cost to the reals, divides by the real natural logarithm of the length, and embeds the result into EReal.",
+      "dependencies": "Mathlib supplies the real logarithm, the extended reals, and the limit superior along the eventual natural-number tail.",
+      "hypotheses": "Lengths at least two have positive natural logarithm. Removing finitely many initial lengths leaves a tail limit superior unchanged.",
+      "nonvacuity": "Every term of the new tail is defined by a positive denominator and a maximum on a nonempty factor set.",
+      "quantifiers": "Filter.atTop takes the limit superior along natural indices. The length is the index plus two and therefore ranges through all sufficiently large integers.",
+      "scope_and_credit": "The ratio and limit direction follow Conjecture 5. The index shift records the natural domain condition for the displayed ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the stated constant satisfies the conjecture. The upper limit can be taken in the extended reals.",
+      "clause": "specified-lower-bound",
+      "conclusion": "The use of less than or equal with the constant on the left corresponds to greater than or equal with the limit superior on the left.",
+      "definitions": "The constant is the reciprocal of three times the natural logarithm of Mathlib’s real golden ratio, then embedded in the extended reals.",
+      "dependencies": "The target uses the stated real constant and the independently defined Fibonacci factor maximum in Mathlib’s limit superior.",
+      "hypotheses": "The golden ratio is greater than one and its logarithm is positive. The Fibonacci sequence of factor costs is defined at every index in the chosen tail.",
+      "nonvacuity": "The constant is a finite positive real and the ratios are defined for all lengths in the tail, so the bound is substantive.",
+      "quantifiers": "This is a single proposition for the Fibonacci word, with the length variable bound within the limit superior.",
+      "scope_and_credit": "Ambrož and Pelantová numbered this precise lower bound as Conjecture 5. Remark 11 gives a conditional argument using Frid’s separate prefix conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dffcea8edc115c08c2c4568b3609c5e8a2643b11bf9fe2a2effe409f684dc7b",
+  "repository": "lean4human/L4H-20261211-012112-4C68-FibonacciFactorPalindromicLimsupLowerBound",
+  "reviewer_operation": "site-review-4MQzWJ6OnB9LNMrZzcD5x5zKILLPdvfT7oXoeUyiv1Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 1 to 3 define palindromic length, the fixed-length factor maximum, and contiguous factors of a one-sided word. Conjecture 5 on page 2 fixes the Fibonacci substitution and asks for the stated numerical lower bound on the natural-logarithm ratio. The anchors cover the word, the factor set, the minimum number of palindrome blocks, the cost maximum, the index and logarithm, and the lower-bound direction. Remark 11 supplies historical credit and a conditional implication from Frid’s separate prefix conjecture.",
+  "source_digest": "723c0c0f9f5166f6e7007725a73753421c9939f229fef19f1600a8c18184a65a",
+  "target_id": "proposition"
+}
